@@ -2,7 +2,7 @@
 
 {% block head_title %}Liliana's Trade – Marché et decks Magic: The Gathering{% endblock %}
 
-{% block meta_description %}Liliana's Trade, le marché Magic: The Gathering de Liliana : consultez les decks publics des marchands et gérez en ligne votre collection de cartes.{% endblock %}
+{% block meta_description %}Liliana's Trade : parcourez les decks Magic: The Gathering publiés par les marchands, le détail de leurs cartes, et gérez vos collections en ligne.{% endblock %}
 
 {% block json_ld %}
     <script type="application/ld+json">
@@ -35,15 +35,53 @@
 
 {% block main %}
 
-    <h1>Liliana's Trade</h1>
+    <h1>Liliana's Trade : decks et collections Magic: The Gathering</h1>
     <img src="/images/deco/Liliana.jpg" alt="Illustration de Liliana, la planeswalker" id="lilianaHome" width="1200" height="383" fetchpriority="high"/>
     <h2>Vous voici au cœur du marché de Liliana…</h2>
 
-    {% if connexion %}
-        <p id="presentation">Vous pouvez consulter les <a href="{{ path('app_deck_index') }}">decks</a> publiques des marchands, ou voir votre <a href="{{ path('app_merchant_show') }}">page</a> pour gérer votre collection de cartes.</p>
-    {% else %}
-        <p id="presentation">Vous pouvez consulter les <a href="{{ path('app_deck_index') }}">decks</a> publiques des marchands, ou vous <a href="{{ path('app_login') }}">connecter</a> pour gérer votre collection de cartes.</p>
-    {% endif %}
+    <p id="presentation">
+        Liliana's Trade est un site consacré aux cartes Magic: The Gathering. Les marchands y rangent
+        leurs cartes dans des collections, composent des decks avec elles et choisissent de les publier
+        ou de les garder privés.
+    </p>
+
+    <section class="home-section">
+        <h2>Decks publics des marchands</h2>
+        <ul class="home-decks">
+            {% for deck in decks %}
+                <li>
+                    <a href="{{ path('app_deck_show', {'id': deck.id}) }}">{{ deck.name }}</a>,
+                    deck de {{ deck.owner }} ({{ deck.cards|length }} carte{{ deck.cards|length > 1 ? 's' }}) :
+                    {{ deck.description }}
+                </li>
+            {% else %}
+                <li>Aucun deck publié pour le moment.</li>
+            {% endfor %}
+        </ul>
+        <p><a href="{{ path('app_deck_index') }}">Voir la liste de tous les decks</a></p>
+    </section>
+
+    <section class="home-section">
+        <h2>Consulter sans compte</h2>
+        <p>
+            Tout visiteur peut parcourir les decks publiés, voir les cartes qui les composent et ouvrir
+            la fiche de chaque carte : couleur, type, mana, édition, rareté, ainsi que son image quand le
+            marchand l'a ajoutée.
+        </p>
+    </section>
+
+    <section class="home-section">
+        <h2>Gérer sa collection de cartes</h2>
+        <p>
+            Une fois connecté, un marchand crée ses collections, y ajoute et modifie ses cartes (avec
+            leur image), compose ses decks et décide pour chacun s'il est public.
+        </p>
+        {% if connexion %}
+            <p><a href="{{ path('app_merchant_show') }}">Accéder à mon profil marchand</a></p>
+        {% else %}
+            <p>Vous avez déjà un compte marchand ? <a href="{{ path('app_login') }}">Connectez-vous</a>.</p>
+        {% endif %}
+    </section>
 
     <img src="/images/deco/Liliana2.jpg" alt="Illustration de Liliana en bas de page" id="lilianaHomeBas" width="1200" height="281" loading="lazy" decoding="async"/>
 
