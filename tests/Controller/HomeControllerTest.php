@@ -13,6 +13,10 @@ class HomeControllerTest extends WebTestCase
     public function testHomeExposesSeoMetadata(): void
     {
         $client = static::createClient();
+        $repository = $this->createStub(DeckRepository::class);
+        $repository->method('findBy')->willReturn([]);
+        static::getContainer()->set(DeckRepository::class, $repository);
+
         $crawler = $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
