@@ -81,4 +81,12 @@ class DeckControllerTest extends DatabaseWebTestCase
         $this->em->clear();
         $this->assertSame('Deck renommé', $this->em->find($deck::class, $deck->getId())->getName());
     }
+
+    public function testNonNumericIdReturns404(): void
+    {
+        foreach (['/deck/new', '/card/abc', '/merchant/new', '/collection/new'] as $url) {
+            $this->client->request('GET', $url);
+            $this->assertResponseStatusCodeSame(404, $url);
+        }
+    }
 }

@@ -40,7 +40,7 @@ class MyCollectionController extends AbstractController
         ]);
     }
 
-    #[Route('/new/{id}', name: 'app_my_collection_new', methods: ['GET', 'POST'])]
+    #[Route('/new/{id<\d+>}', name: 'app_my_collection_new', methods: ['GET', 'POST'])]
     #[IsGranted('MANAGE', 'merchant')]
     public function new(Request $request, Merchant $merchant, EntityManagerInterface $entityManager): Response
     {
@@ -70,7 +70,7 @@ class MyCollectionController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_my_collection_show', methods: ['GET'])]
+    #[Route('/{id<\d+>}', name: 'app_my_collection_show', methods: ['GET'])]
     public function show(MyCollection $myCollection): Response
     {
         $hasAccess = $this->isGranted('MANAGE', $myCollection);
@@ -84,7 +84,7 @@ class MyCollectionController extends AbstractController
         ]);
     }
 
-    #[Route('/{id_merchant}/edit/{id_collection}', name: 'app_my_collection_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id_merchant<\d+>}/edit/{id_collection<\d+>}', name: 'app_my_collection_edit', methods: ['GET', 'POST'])]
     #[IsGranted('MANAGE', 'myCollection')]
     public function edit(
         Request $request,
@@ -114,7 +114,7 @@ class MyCollectionController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_my_collection_delete', methods: ['POST'])]
+    #[Route('/{id<\d+>}', name: 'app_my_collection_delete', methods: ['POST'])]
     #[IsGranted('MANAGE', 'myCollection')]
     public function delete(Request $request, MyCollection $myCollection, MyCollectionRepository $myCollectionRepository): Response
     {

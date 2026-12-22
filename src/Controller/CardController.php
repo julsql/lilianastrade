@@ -60,7 +60,7 @@ class CardController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_card_show', methods: ['GET'])]
+    #[Route('/{id<\d+>}', name: 'app_card_show', methods: ['GET'])]
     public function show(Card $card): Response
     {
         $hasAccess = $this->isGranted('MANAGE', $card);
@@ -74,7 +74,7 @@ class CardController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_card_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id<\d+>}/edit', name: 'app_card_edit', methods: ['GET', 'POST'])]
     #[IsGranted('MANAGE', 'card')]
     public function edit(Request $request, Card $card, CardRepository $cardRepository, EntityManagerInterface $entityManager): Response
     {
@@ -101,7 +101,7 @@ class CardController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_card_delete', methods: ['POST'])]
+    #[Route('/{id<\d+>}', name: 'app_card_delete', methods: ['POST'])]
     #[IsGranted('MANAGE', 'card')]
     public function delete(Request $request, Card $card, CardRepository $cardRepository): Response
     {
