@@ -55,7 +55,7 @@ class MerchantController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_merchant_show_id', methods: ['GET'])]
+    #[Route('/{id<\d+>}', name: 'app_merchant_show_id', methods: ['GET'])]
     public function showId(Merchant $merchant, DeckRepository $deckRepository): Response
     {
         $admin = $this->isGranted('ROLE_ADMIN');

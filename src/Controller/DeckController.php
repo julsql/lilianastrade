@@ -44,7 +44,7 @@ class DeckController extends AbstractController
         ]);
     }
 
-    #[Route('/new/{id}', name: 'app_deck_new', methods: ['GET', 'POST'])]
+    #[Route('/new/{id<\d+>}', name: 'app_deck_new', methods: ['GET', 'POST'])]
     #[IsGranted('MANAGE', 'merchant')]
     public function new(Request $request, DeckRepository $deckRepository, Merchant $merchant, EntityManagerInterface $entityManager): Response
     {
@@ -71,7 +71,7 @@ class DeckController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_deck_show', methods: ['GET'])]
+    #[Route('/{id<\d+>}', name: 'app_deck_show', methods: ['GET'])]
     public function show(Deck $deck): Response
     {
         $canModify = $this->isGranted('MANAGE', $deck);
@@ -86,7 +86,7 @@ class DeckController extends AbstractController
 
 
 
-    #[Route('/{deck_id}/card/{card_id}', name: 'app_deck_card_show', methods: ['GET'])]
+    #[Route('/{deck_id<\d+>}/card/{card_id<\d+>}', name: 'app_deck_card_show', methods: ['GET'])]
     public function CardShow(
         #[MapEntity(id: 'deck_id')] Deck $deck,
         #[MapEntity(id: 'card_id')] Card $card,
@@ -108,7 +108,7 @@ class DeckController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_deck_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id<\d+>}/edit', name: 'app_deck_edit', methods: ['GET', 'POST'])]
     #[IsGranted('MANAGE', 'deck')]
     public function edit(Request $request, Deck $deck, DeckRepository $deckRepository): Response
     {
@@ -127,7 +127,7 @@ class DeckController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_deck_delete', methods: ['POST'])]
+    #[Route('/{id<\d+>}', name: 'app_deck_delete', methods: ['POST'])]
     #[IsGranted('MANAGE', 'deck')]
     public function delete(Request $request, Deck $deck, DeckRepository $deckRepository): Response
     {
