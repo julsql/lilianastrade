@@ -52,6 +52,8 @@ It's a Symfony project that manages collections of Magic cards.
 
 Stack: PHP 8.5 (FrankenPHP), Symfony 8.1, Doctrine ORM 3, EasyAdmin 5, PostgreSQL 18.
 
+Prerequisites: Docker with Docker Compose.
+
 1. Clone the repo
 
     ```bash
@@ -76,6 +78,13 @@ Stack: PHP 8.5 (FrankenPHP), Symfony 8.1, Doctrine ORM 3, EasyAdmin 5, PostgreSQ
     On startup the entrypoint syncs the schema and loads the fixtures if the `user` table is empty.
 
 ## Tests
+
+Running the tests outside Docker requires PHP 8.5 (with the `pdo_pgsql`, `intl`, `zip` and `apcu`
+extensions) and Composer. Install the dependencies first (with the `.env` file from [Installation](#installation)):
+
+```bash
+composer install
+```
 
 The functional tests need a PostgreSQL database (the `_test` suffix is added to the database name):
 
