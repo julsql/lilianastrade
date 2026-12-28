@@ -38,6 +38,8 @@ docker compose up --build   # http://localhost:8005
 
 On startup the schema is synced and the fixtures are loaded if the `user` table is empty.
 
+Development accounts are created by the fixtures in [`src/DataFixtures`](src/DataFixtures).
+
 ## Configuration
 
 ```dotenv
@@ -63,3 +65,5 @@ vendor/bin/phpunit
 A push to `main` runs the tests, pushes the image to GHCR and **redeploys production** on k3s
 (manifests in [`k3s-manifests`](https://github.com/julsql/k3s-manifests)). A major PostgreSQL upgrade
 needs a dump and restore **before** merging.
+
+Procedure: [docs/upgrading-postgresql.md](docs/upgrading-postgresql.md).
