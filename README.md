@@ -15,7 +15,6 @@ It's a Symfony project that manages collections of Magic cards.
 
 ## Table of Contents
 
-- [App Structure](#app-structure)
 - [Users](#users)
 - [Installation](#installation)
 - [Tests](#tests)
@@ -23,16 +22,9 @@ It's a Symfony project that manages collections of Magic cards.
 - [Upgrading PostgreSQL](#upgrading-postgresql)
 - [Authors](#authors)
 
-## App Structure
-
-- [Controller/](src/Controller): The controllers of the website
-- [DataFixtures/](src/DataFixtures): The data fixtures of the website
-- [Entity/](src/Entity): the entities of the website
-- [Form/](src/Form): the forms of the website
-- [Repository/](src/Repository): the repositories of the website
-- [Security/](src/Security): the voters (ownership rules)
-
 ## Users
+
+Ownership rules are enforced by Symfony voters ([src/Security](src/Security)).
 
 3 users :
 
